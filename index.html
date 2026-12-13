@@ -50,12 +50,6 @@ nav.top{
 .nav-social a{color:var(--muted);display:flex;align-items:center;transition:color .2s}
 .nav-social a:hover{color:var(--accent)}
 .icon{width:19px;height:19px;fill:currentColor}
-.nav-resume-btn{
-  font-family:var(--mono);font-size:.75rem;padding:.35rem .95rem;
-  border:1px solid var(--accent);color:var(--accent);text-decoration:none;
-  transition:all .2s;letter-spacing:.6px;white-space:nowrap;background:transparent;
-}
-.nav-resume-btn:hover{background:var(--accent);color:var(--bg)}
 
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;margin-left:auto}
 .hamburger span{width:22px;height:2px;background:var(--text);transition:all .3s;display:block}
@@ -180,7 +174,7 @@ footer{border-top:1px solid rgba(255,102,0,.13);padding:1.8rem 2.5rem}
 
 /* ── RESPONSIVE ── */
 @media(max-width:920px){
-  .nav-links,.nav-social,.nav-resume-btn{display:none}
+  .nav-links,.nav-social{display:none}
   .hamburger{display:flex}
   .hero-inner{grid-template-columns:1fr;gap:3rem;padding:2.5rem 0 3.5rem}
   .hero-text{order:-1}
@@ -223,7 +217,6 @@ footer{border-top:1px solid rgba(255,102,0,.13);padding:1.8rem 2.5rem}
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
     </a>
   </div>
-  <a class="nav-resume-btn" href="/resume.html">view resume</a>
   <button class="hamburger" id="ham" aria-label="Menu" aria-expanded="false" aria-controls="mobMenu"><span></span><span></span><span></span></button>
 </nav>
 
@@ -231,7 +224,6 @@ footer{border-top:1px solid rgba(255,102,0,.13);padding:1.8rem 2.5rem}
   <ul>
     <li><a href="#topics" data-close>/ topics</a></li>
     <li><a href="#newsletter" data-close>/ newsletter</a></li>
-    <li><a href="/resume.html">/ view resume</a></li>
   </ul>
   <div class="mobile-social">
     <a href="https://www.instagram.com/abdullaahyaseen/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
