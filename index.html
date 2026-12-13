@@ -72,6 +72,7 @@ h1 .accent{color:var(--accent)}
 .signup input[type=email]:focus{outline:none;border-color:var(--accent)}
 .signup button{background:var(--accent);color:#000;border:0;font:inherit;font-weight:600;font-size:1rem;padding:.9rem 1.4rem;border-radius:6px;cursor:pointer;white-space:nowrap}
 .signup button:hover{background:var(--accent-hover)}
+.signup button:disabled{opacity:.6;cursor:wait}
 .signup .note{margin-top:.7rem;font-size:.88rem;color:var(--muted)}
 .signup .msg{margin-top:.7rem;font-size:.95rem;color:var(--text)}
 .signup .msg:empty{display:none}
@@ -236,23 +237,40 @@ footer small{font-size:.85rem;color:#6f6f6f}
 </footer>
 
 <script>
-/*
-  The signup forms are NOT connected to an email service yet.
-  Until one is picked, submitting shows a message and sends nothing.
-  Swap this handler out when the email provider is chosen.
-*/
+/* Signups go to /api/subscribe, which passes them to Kit. */
 document.querySelectorAll('form.signup').forEach(function (form) {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var email = form.querySelector('input[type=email]');
+    var button = form.querySelector('button');
     var msg = form.querySelector('.msg');
-    if (form.querySelector('.hp input').value) return;
     if (!email.value || !email.checkValidity()) {
       msg.textContent = "That email doesn't look right. Try again?";
       email.focus();
       return;
     }
-    msg.textContent = "Thanks! Signups aren't switched on yet, so nothing was sent. Check back soon.";
+    button.disabled = true;
+    msg.textContent = 'Signing you up...';
+    fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.value, website: form.querySelector('.hp input').value })
+    }).then(function (r) {
+      if (r.ok) {
+        msg.textContent = "You're in. Check your inbox to confirm your email.";
+        form.reset();
+      } else if (r.status === 503) {
+        msg.textContent = "Signups aren't switched on yet, so nothing was sent. Check back soon.";
+      } else if (r.status === 400) {
+        msg.textContent = "That email doesn't look right. Try again?";
+      } else {
+        msg.textContent = 'Something went wrong. Try again in a minute.';
+      }
+    }).catch(function () {
+      msg.textContent = 'Something went wrong. Check your connection and try again.';
+    }).finally(function () {
+      button.disabled = false;
+    });
   });
 });
 </script>
