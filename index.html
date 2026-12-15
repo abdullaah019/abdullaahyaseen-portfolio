@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://abdullaahyaseen.substack.com">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Abdullaah Yaseen | AI security in plain English</title>
@@ -256,7 +256,7 @@ footer{border-top:1px solid rgba(255,102,0,.13);padding:1.8rem 2.5rem}
         <h1 class="hero-head blink">Everyone's plugging AI into their business. <em>Almost nobody is securing it.</em></h1>
         <p class="hero-tag"><strong>I'm Abdullaah.</strong> I'm building an AI that hunts hackers, and I show you how it all works in plain English.</p>
 
-        <form class="signup" action="#" method="post" novalidate>
+        <form class="signup" action="https://abdullaahyaseen.substack.com/api/v1/free?nojs=true" method="post" target="_blank" novalidate>
           <label class="sr" for="email-top">Email address</label>
           <div class="row">
             <input id="email-top" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
@@ -332,7 +332,7 @@ footer{border-top:1px solid rgba(255,102,0,.13);padding:1.8rem 2.5rem}
         <p class="contact-body">One email, in plain English. No jargon you have to look up.</p>
         <div class="contact-note">// every week, straight to your inbox</div>
       </div>
-      <form class="signup" action="#" method="post" novalidate>
+      <form class="signup" action="https://abdullaahyaseen.substack.com/api/v1/free?nojs=true" method="post" target="_blank" novalidate>
         <label class="sr" for="email-bottom">Email address</label>
         <div class="row">
           <input id="email-bottom" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
@@ -433,40 +433,24 @@ var obs = new IntersectionObserver(function (entries) {
 }, { threshold: 0.08 });
 document.querySelectorAll('.fi').forEach(function (el) { obs.observe(el); });
 
-// ── SIGNUP: /api/subscribe passes it to Kit ──
+// ── SIGNUP: the form posts straight to Substack (its no-JS signup endpoint)
+// in a new tab, so the visitor's own browser subscribes them and sees
+// Substack's confirmation. This script only checks the email first.
 document.querySelectorAll('form.signup').forEach(function (form) {
   form.addEventListener('submit', function (e) {
-    e.preventDefault();
     var email = form.querySelector('input[type=email]');
-    var button = form.querySelector('button');
+    var hp = form.querySelector('.hp input');
     var msg = form.querySelector('.msg');
+    if (hp.value) { e.preventDefault(); msg.textContent = "You're in."; return; }
     if (!email.value || !email.checkValidity()) {
+      e.preventDefault();
       msg.textContent = "That email doesn't look right. Try again?";
       email.focus();
       return;
     }
-    button.disabled = true;
-    msg.textContent = 'Signing you up...';
-    fetch('/api/subscribe', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email.value, website: form.querySelector('.hp input').value })
-    }).then(function (r) {
-      if (r.ok) {
-        msg.textContent = "You're in. Check your inbox to confirm your email.";
-        form.reset();
-      } else if (r.status === 503) {
-        msg.textContent = "Signups aren't switched on yet, so nothing was sent. Check back soon.";
-      } else if (r.status === 400) {
-        msg.textContent = "That email doesn't look right. Try again?";
-      } else {
-        msg.textContent = 'Something went wrong. Try again in a minute.';
-      }
-    }).catch(function () {
-      msg.textContent = 'Something went wrong. Check your connection and try again.';
-    }).finally(function () {
-      button.disabled = false;
-    });
+    hp.disabled = true; // keep the bot trap out of what Substack receives
+    msg.textContent = "You're in. Check your inbox to confirm your email.";
+    setTimeout(function () { hp.disabled = false; form.reset(); }, 0);
   });
 });
 </script>
