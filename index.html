@@ -15,7 +15,9 @@
 <meta property="og:description" content="Everyone's plugging AI into their business. Almost nobody is securing it.">
 <meta property="og:image" content="https://abdullaahyaseen.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='45' x='50' text-anchor='middle' font-family='monospace' font-size='38' font-weight='bold' fill='%23e0e0e0'>AY</text><circle cx='72' cy='62' r='6' fill='%23ff6600'/></svg>">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -41,8 +43,9 @@ nav.top{
   height:62px;display:flex;align-items:center;
   justify-content:space-between;padding:0 2.5rem;gap:1.5rem;
 }
-.nav-logo{font-family:var(--mono);font-size:1.05rem;color:var(--text);text-decoration:none;letter-spacing:1px}
+.nav-logo{font-family:var(--mono);display:inline-flex;align-items:center;gap:.55rem;font-size:1.05rem;color:var(--text);text-decoration:none;letter-spacing:1px}
 .nav-logo span{color:var(--accent)}
+.brand-mark{display:block;width:26px;height:26px}
 .nav-links{display:flex;gap:2rem;list-style:none;margin-left:auto}
 .nav-links a{font-family:var(--mono);font-size:.82rem;color:var(--muted);text-decoration:none;transition:color .2s;letter-spacing:.5px}
 .nav-links a:hover{color:var(--accent)}
@@ -199,7 +202,7 @@ footer{border-top:1px solid rgba(255,102,0,.13);padding:1.8rem 2.5rem}
 
 <!-- NAV -->
 <nav class="top" aria-label="Main">
-  <a href="/" class="nav-logo" aria-label="Abdullaah Yaseen, home">AY<span>.</span></a>
+  <a href="/" class="nav-logo" aria-label="Abdullaah Yaseen, home"><img src="/logo.svg" alt="" width="26" height="26" class="brand-mark">AY<span>.</span></a>
   <ul class="nav-links">
     <li><a href="#topics">topics</a></li>
     <!-- Add back when the guides section is switched on:

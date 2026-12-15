@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -8,7 +8,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Resume | Abdullaah Yaseen</title>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='45' x='50' text-anchor='middle' font-family='monospace' font-size='38' font-weight='bold' fill='%23e0e0e0'>AY</text><circle cx='72' cy='62' r='6' fill='%23ff6600'/></svg>">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -30,8 +32,9 @@ nav{
   height:62px;display:flex;align-items:center;
   justify-content:space-between;padding:0 2.5rem;
 }
-.nav-logo{font-family:var(--mono);font-size:1.05rem;color:var(--text);text-decoration:none;letter-spacing:1px}
+.nav-logo{font-family:var(--mono);display:inline-flex;align-items:center;gap:.55rem;font-size:1.05rem;color:var(--text);text-decoration:none;letter-spacing:1px}
 .nav-logo span{color:var(--accent)}
+.brand-mark{display:block;width:26px;height:26px}
 .nav-links{display:flex;gap:2rem;list-style:none}
 .nav-links a{font-family:var(--mono);font-size:.82rem;color:var(--muted);text-decoration:none;transition:color .2s;letter-spacing:.5px}
 .nav-links a:hover{color:var(--accent)}
@@ -271,7 +274,7 @@ footer{border-top:1px solid rgba(255,102,0,.13);padding:1.8rem 2.5rem}
 
 <!-- NAV -->
 <nav>
-  <a href="/" class="nav-logo" title="Home">AY<span>.</span></a>
+  <a href="/" class="nav-logo" title="Home"><img src="/logo.svg" alt="" width="26" height="26" class="brand-mark">AY<span>.</span></a>
   <ul class="nav-links">
     <li><a href="#about">about</a></li>
     <li><a href="#experience">experience</a></li>
